@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmaFlow | PV Case Management</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">P</span><div><strong>PharmaFlow</strong><small>SAFETY OPERATIONS</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="/">▦ &nbsp; Overview</a>
+    <a class="nav" href="#cases">▤ &nbsp; Safety cases</a>
+    <div class="sidebar-note"><strong>Demo environment</strong><p>Use fictional data only. This POC is not for real safety reporting.</p></div>
+    <div class="profile"><div class="avatar">PU</div><div><strong>POC User</strong><small>Demo workspace</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">PHARMACOVIGILANCE</span><h1>Case overview</h1><p>Monitor and manage demonstration safety reports.</p></div><button class="primary" id="newCaseBtn">＋ New safety case</button></header>
+    <section class="notice">ⓘ <span><strong>Training POC:</strong> All records must be fictional. No medical or regulatory decisions are made by this application.</span></section>
+
+    <section class="stats">
+      <article class="stat"><span>Total cases</span><strong id="totalCases">0</strong><small>All registered reports</small></article>
+      <article class="stat"><span>New</span><strong id="newCases">0</strong><small>Awaiting initial review</small></article>
+      <article class="stat"><span>Under review</span><strong id="reviewCases">0</strong><small>Being reviewed</small></article>
+      <article class="stat"><span>Closed</span><strong id="closedCases">0</strong><small>Review completed</small></article>
+    </section>
+
+    <section class="panel" id="cases">
+      <div class="panel-head"><div><h2>Safety cases</h2><p>Search and review submitted demonstration reports.</p></div><div class="filters"><input id="searchInput" placeholder="Search case, drug, reaction…"><select id="statusFilter"><option value="">All statuses</option><option>NEW</option><option>UNDER_REVIEW</option><option>AWAITING_INFORMATION</option><option>CLOSED</option></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>CASE ID</th><th>MEDICINE</th><th>REACTION</th><th>EVENT DATE</th><th>STATUS</th><th></th></tr></thead><tbody id="caseRows"><tr><td colspan="6" class="empty">Loading cases…</td></tr></tbody></table></div>
+      <div class="table-foot"><span id="caseCount">0 cases</span><button class="text-btn" id="refreshBtn">↻ Refresh</button></div>
+    </section>
+    <footer>PharmaFlow POC · Demonstration software · Not for production use</footer>
+  </main>
+
+  <div class="modal hidden" id="caseModal">
+    <div class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">NEW REPORT</span><h2>Create safety case</h2><p>Enter fictional demonstration information.</p></div><button class="close" id="closeModal">×</button></div>
+      <form id="caseForm">
+        <div class="form-grid">
+          <label>Reporter name<input name="reporter_name" required minlength="2" maxlength="120" placeholder="Demo Reporter"></label>
+          <label>Reporter email<input name="reporter_email" type="email" required placeholder="demo@example.com"></label>
+          <label>Patient reference<input name="patient_reference" required placeholder="DEMO-PAT-001"></label>
+          <label>Medicine name<input name="drug_name" required placeholder="Example Medicine"></label>
+          <label>Reaction reported<input name="reaction" required placeholder="Example: Skin rash"></label>
+          <label>Event date<input name="event_date" type="date" required></label>
+          <label class="full">Description<textarea name="description" required minlength="5" maxlength="5000" rows="4" placeholder="Describe the fictional report…"></textarea></label>
+          <label>Report source<select name="source"><option>Web Form</option><option>Email (simulated)</option><option>Phone (simulated)</option></select></label>
+        </div>
+        <div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Cancel</button><button class="primary" type="submit" id="saveBtn">Create case</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

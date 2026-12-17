@@ -1,0 +1,24 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: pharmaflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pharmaflow
+      POSTGRES_USER: pharmaflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pharmaflow_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pharmaflow -d pharmaflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pharmaflow_data:
+
+
