@@ -3,35 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PharmaFlow | PV Case Management</title>
+  <title>PharmaFlow | Quality & Safety Operations</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <aside class="sidebar">
-    <div class="brand"><span class="brand-mark">P</span><div><strong>PharmaFlow</strong><small>SAFETY OPERATIONS</small></div></div>
+    <div class="brand"><span class="brand-mark">P</span><div><strong>PharmaFlow</strong><small>QUALITY & SAFETY OPERATIONS</small></div></div>
     <div class="nav-label">WORKSPACE</div>
-    <a class="nav active" href="/">▦ &nbsp; Overview</a>
-    <a class="nav" href="#cases">▤ &nbsp; Safety cases</a>
-    <div class="sidebar-note"><strong>Demo environment</strong><p>Use fictional data only. This POC is not for real safety reporting.</p></div>
+    <button class="nav active" id="pvNav" type="button">▦ &nbsp; Pharmacovigilance</button>
+    <button class="nav" id="qualityNav" type="button">◈ &nbsp; Quality Management</button>
+    <a class="nav subnav" href="#cases" id="casesNav">Safety cases</a>
+    <a class="nav subnav hidden" href="#deviations" id="deviationsNav">Deviations & CAPA</a>
+    <div class="sidebar-note"><strong>Demo environment</strong><p>Use fictional data only. This POC is not for real safety reporting or regulated decisions.</p></div>
     <div class="profile"><div class="avatar">PU</div><div><strong>POC User</strong><small>Demo workspace</small></div></div>
   </aside>
 
   <main class="main">
-    <header class="topbar"><div><span class="eyebrow">PHARMACOVIGILANCE</span><h1>Case overview</h1><p>Monitor and manage demonstration safety reports.</p></div><button class="primary" id="newCaseBtn">＋ New safety case</button></header>
-    <section class="notice">ⓘ <span><strong>Training POC:</strong> All records must be fictional. No medical or regulatory decisions are made by this application.</span></section>
+    <div id="pvView">
+      <header class="topbar"><div><span class="eyebrow">PHARMACOVIGILANCE</span><h1>Case overview</h1><p>Monitor and manage demonstration safety reports.</p></div><button class="primary" id="newCaseBtn">＋ New safety case</button></header>
+      <section class="notice">ⓘ <span><strong>Training POC:</strong> All records must be fictional. No medical or regulatory decisions are made by this application.</span></section>
+      <section class="stats">
+        <article class="stat"><span>Total cases</span><strong id="totalCases">0</strong><small>All registered reports</small></article>
+        <article class="stat"><span>New</span><strong id="newCases">0</strong><small>Awaiting initial review</small></article>
+        <article class="stat"><span>Under review</span><strong id="reviewCases">0</strong><small>Being reviewed</small></article>
+        <article class="stat"><span>Closed</span><strong id="closedCases">0</strong><small>Review completed</small></article>
+      </section>
+      <section class="panel" id="cases">
+        <div class="panel-head"><div><h2>Safety cases</h2><p>Search and review submitted demonstration reports.</p></div><div class="filters"><input id="searchInput" placeholder="Search case, drug, reaction…"><select id="statusFilter"><option value="">All statuses</option><option>NEW</option><option>UNDER_REVIEW</option><option>AWAITING_INFORMATION</option><option>CLOSED</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>CASE ID</th><th>MEDICINE</th><th>REACTION</th><th>EVENT DATE</th><th>STATUS</th><th></th></tr></thead><tbody id="caseRows"><tr><td colspan="6" class="empty">Loading cases…</td></tr></tbody></table></div>
+        <div class="table-foot"><span id="caseCount">0 cases</span><button class="text-btn" id="refreshBtn">↻ Refresh</button></div>
+      </section>
+    </div>
 
-    <section class="stats">
-      <article class="stat"><span>Total cases</span><strong id="totalCases">0</strong><small>All registered reports</small></article>
-      <article class="stat"><span>New</span><strong id="newCases">0</strong><small>Awaiting initial review</small></article>
-      <article class="stat"><span>Under review</span><strong id="reviewCases">0</strong><small>Being reviewed</small></article>
-      <article class="stat"><span>Closed</span><strong id="closedCases">0</strong><small>Review completed</small></article>
-    </section>
+    <div id="qualityView" class="hidden">
+      <header class="topbar"><div><span class="eyebrow">QUALITY MANAGEMENT</span><h1>Deviation & CAPA dashboard</h1><p>Monitor quality deviations, investigations and corrective/preventive actions.</p></div><button class="primary" id="qualityRefreshBtn">↻ Refresh dashboard</button></header>
+      <section class="notice"><span>ⓘ</span><span><strong>Training POC:</strong> Demonstration records only. This dashboard is not a validated quality or regulatory system.</span></section>
+      <section class="stats quality-stats">
+        <article class="stat"><span>Total deviations</span><strong id="qTotal">0</strong><small>All recorded deviations</small></article>
+        <article class="stat"><span>Open</span><strong id="qOpen">0</strong><small>Awaiting investigation</small></article>
+        <article class="stat"><span>Under investigation</span><strong id="qInvestigation">0</strong><small>Investigation underway</small></article>
+        <article class="stat"><span>CAPA in progress</span><strong id="qCapaProgress">0</strong><small>Actions being addressed</small></article>
+        <article class="stat"><span>Pending verification</span><strong id="qPending">0</strong><small>Awaiting verification</small></article>
+        <article class="stat"><span>Closed</span><strong id="qClosed">0</strong><small>Completed deviations</small></article>
+        <article class="stat"><span>Open CAPA actions</span><strong id="qOpenActions">0</strong><small>Not yet started</small></article>
+        <article class="stat"><span>In-progress actions</span><strong id="qActiveActions">0</strong><small>Currently being worked</small></article>
+      </section>
+      <section class="stats quality-secondary-stats">
+        <article class="stat compact-stat"><span>Completed CAPA actions</span><strong id="qCompletedActions">0</strong><small>Marked completed</small></article>
+        <article class="stat compact-stat"><span>Corrective actions</span><strong id="qCorrective">0</strong><small>Current issue resolution</small></article>
+        <article class="stat compact-stat"><span>Preventive actions</span><strong id="qPreventive">0</strong><small>Recurrence prevention</small></article>
+      </section>
 
-    <section class="panel" id="cases">
-      <div class="panel-head"><div><h2>Safety cases</h2><p>Search and review submitted demonstration reports.</p></div><div class="filters"><input id="searchInput" placeholder="Search case, drug, reaction…"><select id="statusFilter"><option value="">All statuses</option><option>NEW</option><option>UNDER_REVIEW</option><option>AWAITING_INFORMATION</option><option>CLOSED</option></select></div></div>
-      <div class="table-wrap"><table><thead><tr><th>CASE ID</th><th>MEDICINE</th><th>REACTION</th><th>EVENT DATE</th><th>STATUS</th><th></th></tr></thead><tbody id="caseRows"><tr><td colspan="6" class="empty">Loading cases…</td></tr></tbody></table></div>
-      <div class="table-foot"><span id="caseCount">0 cases</span><button class="text-btn" id="refreshBtn">↻ Refresh</button></div>
-    </section>
+      <section class="quality-charts" aria-label="Quality analytics">
+        <article class="panel chart-panel">
+          <div class="chart-heading"><div><h2>Deviation status</h2><p>Distribution across workflow stages</p></div></div>
+          <div class="chart-content">
+            <div class="donut-wrap"><div class="donut-chart" id="deviationDonut"><div class="donut-center"><strong id="deviationChartTotal">0</strong><span>Deviations</span></div></div></div>
+            <div class="chart-legend" id="deviationLegend"></div>
+          </div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="chart-heading"><div><h2>CAPA action types</h2><p>Corrective compared with preventive actions</p></div></div>
+          <div class="bar-chart" id="capaTypeChart"></div>
+        </article>
+        <article class="panel chart-panel">
+          <div class="chart-heading"><div><h2>Deviation severity</h2><p>Recorded minor, major and critical deviations</p></div></div>
+          <div class="severity-chart" id="severityChart"></div>
+        </article>
+      </section>
+      <section class="panel" id="deviations">
+        <div class="panel-head"><div><h2>Deviation register</h2><p>Recorded deviations with severity, owner and current workflow status.</p></div><div class="filters"><input id="qualitySearch" placeholder="Search ID, title, department…"><select id="qualityStatus"><option value="">All statuses</option><option>OPEN</option><option>UNDER_INVESTIGATION</option><option>CAPA_IN_PROGRESS</option><option>PENDING_VERIFICATION</option><option>CLOSED</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>DEVIATION ID</th><th>TITLE</th><th>DEPARTMENT</th><th>SEVERITY</th><th>OWNER</th><th>STATUS</th><th></th></tr></thead><tbody id="deviationRows"><tr><td colspan="7" class="empty">Loading deviations…</td></tr></tbody></table></div>
+        <div class="table-foot"><span id="deviationCount">0 deviations</span><span>Data from Quality Management API</span></div>
+      </section>
+      <section class="panel quality-capa-panel">
+        <div class="panel-head"><div><h2>CAPA action tracker</h2><p>Corrective and preventive actions associated with recorded deviations.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>CAPA ID</th><th>DEVIATION</th><th>TYPE</th><th>ACTION DESCRIPTION</th><th>OWNER</th><th>DUE DATE</th><th>STATUS</th></tr></thead><tbody id="capaRows"><tr><td colspan="7" class="empty">Loading CAPA actions…</td></tr></tbody></table></div>
+        <div class="table-foot"><span id="capaCount">0 actions</span><span>Open, in-progress and completed actions</span></div>
+      </section>
+    </div>
     <footer>PharmaFlow POC · Demonstration software · Not for production use</footer>
   </main>
 
