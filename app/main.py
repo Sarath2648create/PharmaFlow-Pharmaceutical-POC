@@ -7,9 +7,10 @@ from fastapi.staticfiles import StaticFiles
 from dotenv import load_dotenv
 
 from .database import Base, engine
-from . import models, quality_models
+from . import models, quality_models, document_models
 from .routes import router as pv_router
 from .quality_routes import router as quality_router
+from .document_routes import router as document_router
 
 load_dotenv()
 
@@ -17,8 +18,12 @@ BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
     title="PharmaFlow - Pharmaceutical POC",
-    description="Demonstration application for Pharmacovigilance and Deviation/CAPA Quality Management. Use fictional data only.",
-    version="2.0.0",
+    description=(
+        "Demonstration application for Pharmacovigilance, "
+        "Deviation/CAPA Quality Management, and Document Intelligence. "
+        "Use fictional data only."
+    ),
+    version="3.0.0",
 )
 
 
@@ -29,6 +34,7 @@ def startup():
 
 app.include_router(pv_router)
 app.include_router(quality_router)
+app.include_router(document_router)
 
 app.mount(
     "/static",
@@ -50,5 +56,6 @@ def health():
         "modules": [
             "Pharmacovigilance",
             "Deviation and CAPA Quality Management",
+            "Document Intelligence",
         ],
     }
